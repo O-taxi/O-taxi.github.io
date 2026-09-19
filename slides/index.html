@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スライド | taXy</title>
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/slides.css">
+  <script type="module" src="../assets/js/common.js"></script>
+  <script type="module" src="assets/js/slides.js"></script>
+</head>
+<body class="slides-page">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-name" href="../index.html">taXy</a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="../slides/index.html" aria-current="page">スライド</a>
+        <a href="../blog/index.html">ブログ</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <h1>スライド</h1>
+    <p class="page-intro">発表資料や学習した内容の一覧です。</p>
+    <section class="index-browser" data-index-browser aria-label="スライドを探す">
+      <form class="index-controls" data-index-controls hidden>
+        <div class="index-filters">
+          <label class="index-filter index-filter--search">
+            <span>文字検索</span>
+            <input type="search" name="q" placeholder="タイトル・概要から検索" autocomplete="off" data-index-query>
+          </label>
+          <label class="index-filter">
+            <span>開始日</span>
+            <input type="date" name="from" data-index-date-from>
+          </label>
+          <label class="index-filter">
+            <span>終了日</span>
+            <input type="date" name="to" data-index-date-to>
+          </label>
+          <button class="index-reset" type="reset">条件をクリア</button>
+        </div>
+        <p class="index-status" tabindex="-1" data-index-status aria-live="polite"></p>
+      </form>
+      <ul class="card-list" id="slides-list" data-index-list data-page-size="12">
+        <!-- AUTO-INDEX:START -->
+          <li class="card" data-index-entry data-title="このプロジェクトについて" data-summary="taXyのサイト構成、共有アセット、ページの追加方法とローカル確認手順を紹介します。" data-date="2026-09-20" data-tags="[]" data-series="">
+            <h2><a href="%E3%81%93%E3%81%AE%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html">このプロジェクトについて</a></h2>
+            <p>taXyのサイト構成、共有アセット、ページの追加方法とローカル確認手順を紹介します。</p>
+            <ul class="card-meta" aria-label="コンテンツ情報">
+              <li><time datetime="2026-09-20">2026年9月20日</time></li>
+              <li>5ページ</li>
+            </ul>
+          </li>
+        <!-- AUTO-INDEX:END -->
+      </ul>
+      <p class="index-empty" data-index-empty hidden>条件に一致するスライドがありません。</p>
+      <nav class="index-pagination" data-index-pagination aria-label="スライド一覧のページ送り" hidden>
+        <button type="button" data-index-previous aria-controls="slides-list">← 前へ</button>
+        <div class="index-pagination__pages" data-index-pages></div>
+        <button type="button" data-index-next aria-controls="slides-list">次へ →</button>
+      </nav>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><small>taXy</small></div>
+  </footer>
+</body>
+</html>

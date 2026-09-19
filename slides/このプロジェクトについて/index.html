@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="taXyのサイト構成、共有アセット、ページの追加方法とローカル確認手順を紹介します。">
+  <meta name="date" content="2026-09-20">
+  <title>このプロジェクトについて | taXy</title>
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/slides.css">
+  <script type="module" src="../../assets/js/common.js"></script>
+  <script type="module" src="../assets/js/slides.js"></script>
+</head>
+<body class="slides-page slide-deck-page">
+  <a class="skip-link" href="#main">スライドへ移動</a>
+  <main id="main" class="deck-stage">
+    <div class="slide-deck" data-slide-deck aria-label="このプロジェクトについて">
+      <div class="slide-viewport">
+        <section class="slide-canvas slide-canvas--title" data-slide id="slide-1" aria-labelledby="heading-1">
+          <p class="slide-kicker">taXy.github.io</p>
+          <h1 id="heading-1" tabindex="-1">このプロジェクトについて</h1>
+          <p class="slide-lead">入口ページ・スライド・ブログを管理する、ビルド不要の静的サイト</p>
+          <ul class="slide-tags" aria-label="特徴">
+            <li>HTMLを直接編集</li>
+            <li>一覧を自動生成</li>
+            <li>外部ライブラリなし</li>
+          </ul>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-2" aria-labelledby="heading-2">
+          <h2 id="heading-2" tabindex="-1">構成と責務</h2>
+          <div class="slide-columns">
+            <pre aria-label="ディレクトリ構成"><code>taXy.github.io/
+├── index.html
+├── assets/       # サイト共通
+├── slides/
+│   ├── assets/   # スライド共通
+│   └── このプロジェクトについて/
+├── blog/
+│   ├── assets/   # ブログ共通
+│   └── GitHub Pagesでサイトを作る/
+└── scripts/update_indexes.py</code></pre>
+            <div class="slide-stack">
+              <article class="slide-card">
+                <h3>サイト共通</h3>
+                <p><code>assets/</code> に基本スタイルと共通機能を配置</p>
+              </article>
+              <article class="slide-card">
+                <h3>セクション共通</h3>
+                <p><code>slides/assets/</code>、<code>blog/assets/</code> で共有</p>
+              </article>
+              <article class="slide-card">
+                <h3>ページ固有</h3>
+                <p>各フォルダ内のCSS・JSで上書き</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-3" aria-labelledby="heading-3">
+          <h2 id="heading-3" tabindex="-1">CSS・JSの読み込み</h2>
+          <div class="slide-flow" aria-label="CSSの読み込み順">
+            <span>reset</span><b aria-hidden="true">→</b><span>theme</span><b aria-hidden="true">→</b><span>common</span><b aria-hidden="true">→</b><span>section</span><b aria-hidden="true">→</b><span>page</span>
+          </div>
+          <div class="slide-columns slide-columns--even">
+            <article class="slide-card slide-card--large">
+              <h3>CSS</h3>
+              <ul>
+                <li>共通から固有へ順番に読み込む</li>
+                <li>セクション・ページのクラス配下に限定</li>
+                <li>親フォルダのCSSは自動適用されない</li>
+              </ul>
+            </article>
+            <article class="slide-card slide-card--large">
+              <h3>JavaScript</h3>
+              <ul>
+                <li>ES Modulesとして読み込む</li>
+                <li>共通関数は <code>utils.js</code> に定義</li>
+                <li>importはJSファイルからの相対パス</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-4" aria-labelledby="heading-4">
+          <h2 id="heading-4" tabindex="-1">ページの追加・編集</h2>
+          <ol class="slide-steps">
+            <li><span>1</span><p>同じセクションの個別ページをコピー</p></li>
+            <li><span>2</span><p><code>title</code>・見出し・本文を編集</p></li>
+            <li><span>3</span><p>必要な場合だけ個別CSS・JSを追加</p></li>
+            <li><span>4</span><p>一覧生成スクリプトを実行</p></li>
+            <li><span>5</span><p>直接アクセスと戻るリンクを確認</p></li>
+          </ol>
+          <p class="slide-note">参照はすべて相対パス。階層を変えた場合はアセットへのパスも調整します。</p>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-5" aria-labelledby="heading-5">
+          <h2 id="heading-5" tabindex="-1">ローカル確認</h2>
+          <p>リポジトリのルートでHTTPサーバーを起動します。</p>
+          <pre class="slide-command" aria-label="起動コマンド"><code>python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+          <ul class="slide-checklist">
+            <li>全ページのリンク・CSS・JSが読み込める</li>
+            <li>個別URLへ直接アクセスして再読み込みできる</li>
+            <li>狭い画面でもレイアウトが収まる</li>
+            <li>Tabキーでフォーカス位置を確認できる</li>
+          </ul>
+          <p class="slide-note">確認URL：<code>http://127.0.0.1:8000/</code></p>
+        </section>
+      </div>
+
+      <footer class="slide-footer">
+        <a href="../index.html">← スライド一覧へ</a>
+        <nav class="slide-controls" data-slide-controls aria-label="スライドのページ送り" hidden>
+          <button type="button" data-slide-previous aria-label="前のスライド">←</button>
+          <span data-slide-status role="status" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" data-slide-next aria-label="次のスライド">→</button>
+        </nav>
+        <div class="slide-footer__right">
+          <!-- 任意で .slide-event、time.slide-date、img.slide-affiliation-logo を追加できます。 -->
+          <div class="slide-footer__meta" aria-label="発表情報"></div>
+          <button class="slide-fullscreen" type="button" data-slide-fullscreen hidden>
+            <span aria-hidden="true">⛶</span>
+            <span data-slide-fullscreen-label>全画面</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

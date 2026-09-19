@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-background: #0b1220;
+  --color-surface: #131f34;
+  --color-text: #f2f6ff;
+  --color-muted: #a9b8cf;
+  --color-accent: #67b7ff;
+  --color-accent-soft: rgb(103 183 255 / 14%);
+  --color-border: #2c3d59;
+  --color-focus: #ffc766;
+  --content-width: 64rem;
+  --radius: 0.75rem;
+
+  /* スライドデッキ専用 */
+  --slide-stage: #050914;
+  --slide-background: #0d1526;
+  --slide-surface: #131f34;
+  --slide-surface-soft: #182741;
+  --slide-text: #f2f6ff;
+  --slide-muted: #a9b8cf;
+  --slide-accent: #67b7ff;
+  --slide-accent-soft: rgb(103 183 255 / 14%);
+  --slide-border: #2c3d59;
+  --slide-warning: #ffc766;
+}

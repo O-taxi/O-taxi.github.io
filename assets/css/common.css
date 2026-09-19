@@ -1,0 +1,342 @@
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(var(--content-width), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1rem;
+}
+
+.site-name {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.site-nav [aria-current="page"],
+.site-nav [aria-current="location"] {
+  font-weight: 700;
+}
+
+main {
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.4;
+}
+
+h2 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.page-intro {
+  margin-top: 1rem;
+  color: var(--color-muted);
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.card p {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.card-meta li + li::before {
+  margin-right: 1rem;
+  color: var(--color-border);
+  content: "•";
+}
+
+.card-taxonomy,
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-taxonomy {
+  margin-top: 1rem;
+}
+
+.tag-list {
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list a,
+.series-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.index-browser {
+  margin-top: 2rem;
+}
+
+.index-controls {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.index-filters {
+  display: grid;
+  grid-template-columns: minmax(14rem, 2fr) repeat(3, minmax(9rem, 1fr)) auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.index-filter {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.index-filter span {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.index-filter input,
+.index-filter select,
+.index-reset,
+.index-pagination button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.index-filter input,
+.index-filter select {
+  width: 100%;
+}
+
+.index-tag-filter {
+  padding: 0.75rem 0 0;
+  margin-top: 1rem;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.index-tag-filter legend {
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.index-tag-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.index-tag-buttons button {
+  padding: 0.3rem 0.7rem;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+}
+
+.index-tag-buttons button:hover,
+.index-tag-buttons button[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.index-reset,
+.index-pagination button {
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.index-reset:hover,
+.index-pagination button:hover:not(:disabled),
+.index-pagination button[aria-current="page"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+
+.index-pagination button[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.index-pagination button:disabled {
+  color: var(--color-muted);
+  cursor: default;
+  opacity: 0.55;
+}
+
+.index-status {
+  min-height: 1.8em;
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.index-browser .card-list {
+  margin-top: 1.5rem;
+}
+
+.index-empty {
+  padding: 2rem;
+  margin-top: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.index-pagination,
+.index-pagination__pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.index-pagination {
+  margin-top: 2rem;
+}
+
+.index-pagination__pages button {
+  min-width: 2.75rem;
+  padding-inline: 0.5rem;
+}
+
+.index-browser [hidden] {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .index-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .index-filter--search,
+  .index-reset {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 32rem) {
+  .index-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .index-filter--search,
+  .index-reset {
+    grid-column: auto;
+  }
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
