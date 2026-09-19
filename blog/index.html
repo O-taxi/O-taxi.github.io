@@ -17,43 +17,15 @@
     <div class="container site-header__inner">
       <a class="site-name" href="../index.html">taXy</a>
       <nav class="site-nav" aria-label="メインナビゲーション">
-        <a href="../slides/index.html">スライド</a>
-        <a href="../blog/index.html" aria-current="page">ブログ</a>
+        <a href="../slides/index.html">Slides</a>
+        <a href="../blog/index.html" aria-current="page">Blog</a>
       </nav>
     </div>
   </header>
   <main id="main" class="container" tabindex="-1">
-    <h1>ブログ</h1>
+    <h1>Blog</h1>
     <p class="page-intro">技術のメモや試したことの一覧です。記事は準備中です。</p>
-    <section class="index-browser" data-index-browser aria-label="ブログ記事を探す">
-      <form class="index-controls" data-index-controls hidden>
-        <div class="index-filters">
-          <label class="index-filter index-filter--search">
-            <span>文字検索</span>
-            <input type="search" name="q" placeholder="タイトル・概要から検索" autocomplete="off" data-index-query>
-          </label>
-          <label class="index-filter">
-            <span>開始日</span>
-            <input type="date" name="from" data-index-date-from>
-          </label>
-          <label class="index-filter">
-            <span>終了日</span>
-            <input type="date" name="to" data-index-date-to>
-          </label>
-          <label class="index-filter" data-index-series-filter hidden>
-            <span>シリーズ</span>
-            <select name="series" data-index-series>
-              <option value="">すべてのシリーズ</option>
-            </select>
-          </label>
-          <button class="index-reset" type="reset">条件をクリア</button>
-        </div>
-        <fieldset class="index-tag-filter" data-index-tag-filter hidden>
-          <legend>タグ</legend>
-          <div class="index-tag-buttons" data-index-tags></div>
-        </fieldset>
-        <p class="index-status" tabindex="-1" data-index-status aria-live="polite"></p>
-      </form>
+    <section class="index-browser" data-index-browser data-index-content-name="記事" aria-label="ブログ記事を探す">
       <ul class="card-list" id="blog-list" data-index-list data-page-size="12">
         <!-- AUTO-INDEX:START -->
           <li class="card" data-index-entry data-title="GitHub Pagesでサイトを作る" data-summary="GitHub Pagesで静的サイトを作成する流れと、このプロジェクトでの管理方法を紹介します。" data-date="2026-09-20" data-tags="[&quot;GitHub Pages&quot;, &quot;Webサイト制作&quot;]" data-series="GitHub Pages入門">
@@ -72,16 +44,8 @@
           </li>
         <!-- AUTO-INDEX:END -->
       </ul>
-      <p class="index-empty" data-index-empty hidden>条件に一致する記事がありません。</p>
-      <nav class="index-pagination" data-index-pagination aria-label="ブログ一覧のページ送り" hidden>
-        <button type="button" data-index-previous aria-controls="blog-list">← 前へ</button>
-        <div class="index-pagination__pages" data-index-pages></div>
-        <button type="button" data-index-next aria-controls="blog-list">次へ →</button>
-      </nav>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="container"><small>taXy</small></div>
-  </footer>
+  <footer class="site-footer" data-site-footer></footer>
 </body>
 </html>

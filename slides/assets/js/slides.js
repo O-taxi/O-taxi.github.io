@@ -2,6 +2,83 @@
 const deck = document.querySelector('[data-slide-deck]');
 
 if (deck) {
+  const footer = deck.querySelector('[data-slide-footer]');
+
+  if (footer) {
+    const backLink = document.createElement('a');
+    backLink.href = footer.dataset.indexHref || '../index.html';
+    backLink.textContent = '← スライド一覧へ';
+
+    const controls = document.createElement('nav');
+    controls.className = 'slide-controls';
+    controls.dataset.slideControls = '';
+    controls.setAttribute('aria-label', 'スライドのページ送り');
+    controls.hidden = true;
+
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.dataset.slidePrevious = '';
+    previous.setAttribute('aria-label', '前のスライド');
+    previous.textContent = '←';
+
+    const status = document.createElement('span');
+    status.dataset.slideStatus = '';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.setAttribute('aria-atomic', 'true');
+
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.dataset.slideNext = '';
+    next.setAttribute('aria-label', '次のスライド');
+    next.textContent = '→';
+    controls.append(previous, status, next);
+
+    const meta = document.createElement('div');
+    meta.className = 'slide-footer__meta';
+    meta.setAttribute('aria-label', '発表情報');
+
+    if (footer.dataset.event) {
+      const event = document.createElement('span');
+      event.className = 'slide-event';
+      event.textContent = footer.dataset.event;
+      meta.append(event);
+    }
+    if (footer.dataset.date) {
+      const eventDate = document.createElement('time');
+      eventDate.className = 'slide-date';
+      eventDate.dateTime = footer.dataset.date;
+      eventDate.textContent = footer.dataset.date;
+      meta.append(eventDate);
+    }
+    if (footer.dataset.affiliationLogo) {
+      const logo = document.createElement('img');
+      logo.className = 'slide-affiliation-logo';
+      logo.src = footer.dataset.affiliationLogo;
+      logo.alt = footer.dataset.affiliationName || '';
+      meta.append(logo);
+    }
+
+    const fullscreenButton = document.createElement('button');
+    fullscreenButton.className = 'slide-fullscreen';
+    fullscreenButton.type = 'button';
+    fullscreenButton.dataset.slideFullscreen = '';
+    fullscreenButton.hidden = true;
+
+    const fullscreenIcon = document.createElement('span');
+    fullscreenIcon.setAttribute('aria-hidden', 'true');
+    fullscreenIcon.textContent = '⛶';
+    const fullscreenLabel = document.createElement('span');
+    fullscreenLabel.dataset.slideFullscreenLabel = '';
+    fullscreenLabel.textContent = '全画面';
+    fullscreenButton.append(fullscreenIcon, fullscreenLabel);
+
+    const right = document.createElement('div');
+    right.className = 'slide-footer__right';
+    right.append(meta, fullscreenButton);
+    footer.replaceChildren(backLink, controls, right);
+  }
+
   const slides = [...deck.querySelectorAll('[data-slide]')];
   const controls = deck.querySelector('[data-slide-controls]');
   const previous = deck.querySelector('[data-slide-previous]');

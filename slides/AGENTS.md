@@ -5,13 +5,27 @@
 1. `slides/このプロジェクトについて/` を、表示したいタイトルと同じ名前の新しいディレクトリへコピーする。
 2. `index.html` の `title`、`meta description`、`meta date`、本文を更新する。日付は `YYYY-MM-DD` にする。
 3. 各ページを `section[data-slide]` とし、連番の `id`、重複しない見出しID、`aria-labelledby` を付ける。移動後のフォーカス用に見出しの `tabindex="-1"` を残す。
-4. サイト共通のヘッダーとフッターは置かない。16:9のデッキと、一覧リンク・ページ送り・全画面ボタンを含むスライド内フッターを維持する。
+4. サイト共通のヘッダーとフッターは置かない。16:9のデッキと、`data-slide-footer` を持つスライド内フッターを維持する。一覧リンク・ページ送り・全画面ボタンは共通JSが生成する。
 5. 1ページの内容はスクロールなしで枠内に収める。要素間の余白には既存のflex/gridの `gap` を使う。
 6. `python3 scripts/update_indexes.py --section slides` を実行する。
 
 ## 任意のフッター情報
 
-イベント名は `.slide-event`、日付は `time.slide-date`、所属ロゴは `img.slide-affiliation-logo` として `.slide-footer__meta` に追加する。不要な項目は要素ごと省略する。
+フッター要素の属性で指定する。不要な属性は省略する。
+
+```html
+<footer
+  class="slide-footer"
+  data-slide-footer
+  data-index-href="../index.html"
+  data-event="イベント名"
+  data-date="2026-09-20"
+  data-affiliation-logo="画像への相対パス"
+  data-affiliation-name="所属名"
+></footer>
+```
+
+所属ロゴを指定するときは、代替テキスト用の `data-affiliation-name` も指定する。
 
 ## 確認基準
 

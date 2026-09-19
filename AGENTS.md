@@ -7,6 +7,7 @@
 - CSSは `reset.css` → `theme.css` → `common.css` → セクション共通 → ページ固有の順で読み込む。
 - スタイルは既存のダークテーマとレスポンシブ表示に合わせる。
 - `AUTO-*` コメント間は生成領域なので直接編集しない。
+- 共通サイトフッターは `<footer class="site-footer" data-site-footer></footer>` とし、内容は `assets/js/common.js` で生成する。
 
 ## 作業の振り分け
 

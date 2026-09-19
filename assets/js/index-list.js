@@ -27,7 +27,77 @@ function pageSequence(current, total) {
   return sequence;
 }
 
+function buildIndexBrowserUi(browser) {
+  const list = browser.querySelector('[data-index-list]');
+  if (!list || browser.querySelector('[data-index-controls]')) return;
+
+  const contentName = browser.dataset.indexContentName || 'コンテンツ';
+  const template = document.createElement('template');
+  template.innerHTML = `
+    <form class="index-controls" data-index-controls hidden>
+      <div class="index-filters">
+        <label class="index-filter index-filter--search">
+          <span>文字検索</span>
+          <input type="search" name="q" placeholder="タイトル・概要から検索" autocomplete="off" data-index-query>
+        </label>
+        <label class="index-filter">
+          <span>開始日</span>
+          <input type="date" name="from" data-index-date-from>
+        </label>
+        <label class="index-filter">
+          <span>終了日</span>
+          <input type="date" name="to" data-index-date-to>
+        </label>
+        <label class="index-filter" data-index-series-filter hidden>
+          <span>シリーズ</span>
+          <select name="series" data-index-series>
+            <option value="">すべてのシリーズ</option>
+          </select>
+        </label>
+        <button class="index-reset" type="reset">条件をクリア</button>
+      </div>
+      <fieldset class="index-tag-filter" data-index-tag-filter hidden>
+        <legend>タグ</legend>
+        <div class="index-tag-buttons" data-index-tags></div>
+      </fieldset>
+      <p class="index-status" tabindex="-1" data-index-status aria-live="polite"></p>
+    </form>
+  `;
+  browser.insertBefore(template.content, list);
+
+  const empty = document.createElement('p');
+  empty.className = 'index-empty';
+  empty.dataset.indexEmpty = '';
+  empty.textContent = `条件に一致する${contentName}がありません。`;
+  empty.hidden = true;
+
+  const pagination = document.createElement('nav');
+  pagination.className = 'index-pagination';
+  pagination.dataset.indexPagination = '';
+  pagination.setAttribute('aria-label', `${contentName}一覧のページ送り`);
+  pagination.hidden = true;
+
+  const previous = document.createElement('button');
+  previous.type = 'button';
+  previous.dataset.indexPrevious = '';
+  previous.textContent = '← 前へ';
+  const pages = document.createElement('div');
+  pages.className = 'index-pagination__pages';
+  pages.dataset.indexPages = '';
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.dataset.indexNext = '';
+  next.textContent = '次へ →';
+  if (list.id) {
+    previous.setAttribute('aria-controls', list.id);
+    next.setAttribute('aria-controls', list.id);
+  }
+  pagination.append(previous, pages, next);
+  browser.append(empty, pagination);
+}
+
 function initIndexBrowser(browser) {
+  buildIndexBrowserUi(browser);
   const controls = browser.querySelector('[data-index-controls]');
   const list = browser.querySelector('[data-index-list]');
   const status = browser.querySelector('[data-index-status]');
