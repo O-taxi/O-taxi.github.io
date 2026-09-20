@@ -9,6 +9,23 @@
 5. 1ページの内容はスクロールなしで枠内に収める。要素間の余白には既存のflex/gridの `gap` を使う。
 6. `python3 scripts/update_indexes.py --section slides` を実行する。
 
+## 画像の挿入
+
+個別スライドの画像は、そのスライドディレクトリ内の `images/` に置く。`landscape` または `portrait` と、`small`、`medium`、`large` のサイズを組み合わせる。
+
+```html
+<figure class="content-image content-image--landscape content-image--medium">
+  <img src="images/example.webp" alt="画像の内容">
+  <figcaption>必要な場合だけ付ける説明</figcaption>
+</figure>
+```
+
+- 横長：`content-image--landscape`
+- 縦長：`content-image--portrait`
+- 小・中・大：`content-image--small`、`content-image--medium`、`content-image--large`
+- `figcaption` が不要なら省略する。
+- スライドでは画像を含めて1ページの枠内に収める。収まらない場合はサイズを下げるか、別のスライドへ分ける。
+
 ## 任意のフッター情報
 
 フッター要素の属性で指定する。不要な属性は省略する。

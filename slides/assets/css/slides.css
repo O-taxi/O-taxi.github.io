@@ -295,6 +295,49 @@
   content: "✓";
 }
 
+.slide-deck-page .content-image {
+  gap: 0.6cqw;
+  margin: 0;
+}
+
+.slide-deck-page .content-image img {
+  background: var(--slide-stage);
+  border-color: var(--slide-border);
+  border-radius: 0.6cqw;
+}
+
+.slide-deck-page .content-image figcaption {
+  color: var(--slide-muted);
+  font-size: 1.05cqw;
+}
+
+.slide-deck-page .content-image--landscape.content-image--small {
+  --image-max-inline-size: min(100%, 30cqw);
+  --image-max-block-size: 18cqw;
+}
+
+.slide-deck-page .content-image--landscape.content-image--medium {
+  --image-max-inline-size: min(100%, 48cqw);
+  --image-max-block-size: 27cqw;
+}
+
+.slide-deck-page .content-image--landscape.content-image--large {
+  --image-max-inline-size: min(100%, 70cqw);
+  --image-max-block-size: 34cqw;
+}
+
+.slide-deck-page .content-image--portrait.content-image--small {
+  --image-max-block-size: 18cqw;
+}
+
+.slide-deck-page .content-image--portrait.content-image--medium {
+  --image-max-block-size: 26cqw;
+}
+
+.slide-deck-page .content-image--portrait.content-image--large {
+  --image-max-block-size: 34cqw;
+}
+
 .slide-deck-page .slide-footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

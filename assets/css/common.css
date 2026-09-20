@@ -143,6 +143,60 @@ h2 {
   text-decoration: none;
 }
 
+.content-image {
+  --image-max-inline-size: 100%;
+  --image-max-block-size: none;
+
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  max-width: 100%;
+  margin: 1.5rem auto 0;
+}
+
+.content-image img {
+  display: block;
+  width: auto;
+  max-width: var(--image-max-inline-size);
+  height: auto;
+  max-height: var(--image-max-block-size);
+  object-fit: contain;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.content-image figcaption {
+  max-width: min(100%, 48rem);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.content-image--landscape.content-image--small {
+  --image-max-inline-size: min(100%, 28rem);
+}
+
+.content-image--landscape.content-image--medium {
+  --image-max-inline-size: min(100%, 44rem);
+}
+
+.content-image--landscape.content-image--large {
+  --image-max-inline-size: min(100%, 68rem);
+}
+
+.content-image--portrait.content-image--small {
+  --image-max-block-size: 20rem;
+}
+
+.content-image--portrait.content-image--medium {
+  --image-max-block-size: 32rem;
+}
+
+.content-image--portrait.content-image--large {
+  --image-max-block-size: 44rem;
+}
+
 .index-browser {
   margin-top: 2rem;
 }

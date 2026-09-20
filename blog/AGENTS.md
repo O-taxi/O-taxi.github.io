@@ -30,6 +30,23 @@
 7. `AUTO-ARTICLE-META`、`AUTO-SERIES`、`AUTO-RECENT` の各コメントと、その外側のレイアウトを残す。
 8. `python3 scripts/update_indexes.py --section blog` を実行する。
 
+## 画像の挿入
+
+記事専用の画像は、その記事ディレクトリ内の `images/` に置く。`landscape` または `portrait` と、`small`、`medium`、`large` のサイズを組み合わせる。
+
+```html
+<figure class="content-image content-image--landscape content-image--medium">
+  <img src="images/example.webp" alt="画像の内容" loading="lazy">
+  <figcaption>必要な場合だけ付ける説明</figcaption>
+</figure>
+```
+
+- 横長：`content-image--landscape`
+- 縦長：`content-image--portrait`
+- 小・中・大：`content-image--small`、`content-image--medium`、`content-image--large`
+- `figcaption` が不要なら省略する。
+- 記事本文中の画像には、原則として `loading="lazy"` を指定する。
+
 ## 確認基準
 
 利用できるブラウザツールで次を確認する。ブラウザを操作できない場合は、生成結果・HTML構造・参照先・ローカルHTTPサーバーの応答を確認し、表示と操作が未確認であることを作業結果に明記する。
