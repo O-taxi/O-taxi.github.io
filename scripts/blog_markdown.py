@@ -1,4 +1,4 @@
-"""ブログ用の基本的なMarkdownを、公開用のHTMLへ変換する。"""
+"""ブログのMarkdown記事から公開用のHTMLを生成する。"""
 
 from __future__ import annotations
 
@@ -7,132 +7,69 @@ import re
 from datetime import date
 from pathlib import Path
 from string import Template
-from urllib.parse import urlsplit
+
+from markdown_it import MarkdownIt
+from markdown_it.renderer import RendererHTML
 
 GENERATED_NOTICE = "<!-- Generated from index.md by scripts/update_indexes.py -->"
 TEMPLATE = Path(__file__).with_name("blog_article.html")
 METADATA_NAMES = ("description", "date", "keywords", "series", "series-order")
-INLINE = re.compile(
-    r"(?P<escape>\\[!-/:-@\[-`{-~])"
-    r"|(?P<code_marker>`+)(?P<code>.+?)(?<!`)(?P=code_marker)(?!`)"
-    r"|(?P<image>!)?\[(?P<label>[^\[\]\n]*)\]\((?P<url><[^<>\n]+>|[^\s()<>]+)\)"
-    r"|(?P<strong_marker>\*\*|__)(?P<strong>\S(?:.*?\S)?)(?P=strong_marker)"
-    r"|(?P<em_marker>\*|(?<!\w)_)(?P<em>\S(?:.*?\S)?)(?P=em_marker)"
+INLINE_HTML = re.compile(r"</?(?:em|strong|b|i|del|s|mark|sub|sup|kbd|code)>|<br\s*/?>")
+DIV_HTML = re.compile(
+    r"""<div(?: +style=(["']) *color: *([a-zA-Z]+|#[0-9a-fA-F]{3,8}) *;? *\1)?> *\n"""
+    r"([\s\S]*?)^ *</div> *$",
+    re.MULTILINE,
 )
-FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
-HEADING = re.compile(r" {0,3}(#{1,6})[ \t]+(.+)")
-RULE = re.compile(r" {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})")
-QUOTE = re.compile(r" {0,3}>[ \t]?(.*)")
-LIST_ITEM = re.compile(r" {0,3}(?P<marker>[-+*]|[0-9]{1,9}[.)])[ \t]+(?P<text>.*)")
 
 
-def render_inline(text: str, *, allow_links: bool = True) -> str:
-    parts = []
-    position = 0
-    for match in INLINE.finditer(text):
-        parts.append(html.escape(text[position:match.start()]))
-        position = match.end()
-        if match["escape"]:
-            parts.append(html.escape(match["escape"][1:]))
-        elif match["code"] is not None:
-            parts.append(f'<code>{html.escape(match["code"])}</code>')
-        elif match["url"]:
-            url = match["url"].removeprefix("<").removesuffix(">").strip()
-            try:
-                scheme = urlsplit(url).scheme
-            except ValueError:
-                scheme = None
-            schemes = ("", "http", "https") if match["image"] else ("", "http", "https", "mailto")
-            if (
-                not url
-                or not allow_links
-                or scheme not in schemes
-                or re.search(r"[\\\x00-\x1f\x7f]", url)
-            ):
-                parts.append(html.escape(match[0]))
-            elif match["image"]:
-                parts.append(
-                    f'<img src="{html.escape(url)}" alt="{html.escape(match["label"])}" loading="lazy">'
-                )
-            else:
-                label = render_inline(match["label"], allow_links=False)
-                parts.append(f'<a href="{html.escape(url)}">{label}</a>')
-        elif match["strong"]:
-            parts.append(f'<strong>{render_inline(match["strong"], allow_links=allow_links)}</strong>')
-        else:
-            parts.append(f'<em>{render_inline(match["em"], allow_links=allow_links)}</em>')
-    parts.append(html.escape(text[position:]))
-    return "".join(parts)
+class BlogRenderer(RendererHTML):
+    def fence(self, tokens, idx, options, env):
+        token = tokens[idx]
+        info = token.info.strip().split(maxsplit=1)
+        language, _, filename = info[0].partition(":") if info else ("", "", "")
+        if not re.fullmatch(r"[a-zA-Z0-9_+.-]+", language):
+            return f"<pre><code>{html.escape(token.content)}</code></pre>\n"
+        if language == "mermaid":
+            env["has_mermaid"] = True
+        code = f'<pre><code class="language-{language}">{html.escape(token.content)}</code></pre>'
+        if filename:
+            caption = html.escape(filename)
+            return f'<figure class="markdown-code"><figcaption>{caption}</figcaption>{code}</figure>\n'
+        return code + "\n"
+
+    def image(self, tokens, idx, options, env):
+        tokens[idx].attrSet("loading", "lazy")
+        return super().image(tokens, idx, options, env)
+
+    def list_item_open(self, tokens, idx, options, env):
+        item = super().list_item_open(tokens, idx, options, env)
+        return item.replace(
+            '<input class="task-list-item-checkbox"',
+            '<input class="task-list-item-checkbox" aria-label="タスク"',
+            1,
+        )
+
+    def table_open(self, tokens, idx, options, env):
+        wrapper = '<div class="markdown-table" role="region" aria-label="表" tabindex="0">'
+        return wrapper + self.renderToken(tokens, idx, options, env)
+
+    def table_close(self, tokens, idx, options, env):
+        return self.renderToken(tokens, idx, options, env) + "</div>\n"
+
+    def html_inline(self, tokens, idx, options, env):
+        content = tokens[idx].content
+        return content if INLINE_HTML.fullmatch(content) else html.escape(content)
+
+    def html_block(self, tokens, idx, options, env):
+        content = tokens[idx].content
+        if div := DIV_HTML.fullmatch(content.strip()):
+            style = f' style="color: {div[2]}"' if div[2] else ""
+            body = MARKDOWN.renderInline(div[3], env)
+            return f"<div{style}>{body}</div>\n"
+        return html.escape(content)
 
 
-def render_blocks(lines: list[str]) -> str:
-    output = []
-    paragraph = []
-
-    def flush_paragraph() -> None:
-        if paragraph:
-            output.append(f'<p>{render_inline(" ".join(paragraph))}</p>')
-            paragraph.clear()
-
-    index = 0
-    while index < len(lines):
-        line = lines[index]
-        index += 1
-        if not line.strip():
-            flush_paragraph()
-        elif opening := FENCE.fullmatch(line):
-            flush_paragraph()
-            fence = opening[1]
-            closing = re.compile(rf" {{0,3}}{fence[0]}{{{len(fence)},}}[ \t]*")
-            code = []
-            while index < len(lines) and not closing.fullmatch(lines[index]):
-                code.append(lines[index])
-                index += 1
-            if index < len(lines):
-                index += 1
-            language = opening[2].strip().split(maxsplit=1)
-            code_class = (
-                f' class="language-{language[0]}"'
-                if language and re.fullmatch(r"[a-zA-Z0-9_+.-]+", language[0])
-                else ""
-            )
-            code_text = html.escape("\n".join(code) + ("\n" if code else ""))
-            output.append(f"<pre><code{code_class}>{code_text}</code></pre>")
-        elif heading := HEADING.fullmatch(line):
-            flush_paragraph()
-            level = len(heading[1])
-            title = re.sub(r"[ \t]+#+[ \t]*$", "", heading[2]).strip()
-            output.append(f"<h{level}>{render_inline(title)}</h{level}>")
-        elif RULE.fullmatch(line):
-            flush_paragraph()
-            output.append("<hr>")
-        elif quote := QUOTE.fullmatch(line):
-            flush_paragraph()
-            quoted_lines = [quote[1]]
-            while index < len(lines) and (quote := QUOTE.fullmatch(lines[index])):
-                quoted_lines.append(quote[1])
-                index += 1
-            output.append(f"<blockquote>\n{render_blocks(quoted_lines)}\n</blockquote>")
-        elif item := LIST_ITEM.fullmatch(line):
-            flush_paragraph()
-            marker = item["marker"]
-            ordered = marker[0].isdigit()
-            tag = "ol" if ordered else "ul"
-            start = int(marker[:-1]) if ordered else 1
-            start_attribute = f' start="{start}"' if start != 1 else ""
-            output.append(f"<{tag}{start_attribute}>")
-            output.append(f'<li>{render_inline(item["text"])}</li>')
-            while index < len(lines) and not RULE.fullmatch(lines[index]):
-                next_item = LIST_ITEM.fullmatch(lines[index])
-                if not next_item or next_item["marker"][0].isdigit() != ordered:
-                    break
-                output.append(f'<li>{render_inline(next_item["text"])}</li>')
-                index += 1
-            output.append(f"</{tag}>")
-        else:
-            paragraph.append(line.strip())
-    flush_paragraph()
-    return "\n".join(output)
+MARKDOWN = MarkdownIt("gfm-like2", {"html": True}, renderer_cls=BlogRenderer)
 
 
 def render_markdown_page(source: Path) -> str:
@@ -172,6 +109,11 @@ def render_markdown_page(source: Path) -> str:
     stylesheet = ""
     if source.with_name("style.css").is_file():
         stylesheet = '  <link rel="stylesheet" href="style.css">\n'
+    render_context = {}
+    article_body = MARKDOWN.render("\n".join(lines[end + 1:]), render_context).rstrip("\n")
+    mermaid_script = ""
+    if render_context.get("has_mermaid"):
+        mermaid_script = '  <script type="module" src="../assets/js/mermaid.js"></script>\n'
     template = Template(TEMPLATE.read_text(encoding="utf-8"))
     return template.substitute(
         generated_notice=GENERATED_NOTICE,
@@ -179,5 +121,6 @@ def render_markdown_page(source: Path) -> str:
         description=html.escape(metadata["description"]),
         metadata=metadata_html,
         stylesheet=stylesheet,
-        article_body=render_blocks(lines[end + 1:]),
+        mermaid_script=mermaid_script,
+        article_body=article_body,
     )

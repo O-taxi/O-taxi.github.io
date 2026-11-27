@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../assets/css/blog.css">
   <script type="module" src="../../assets/js/common.js"></script>
   <script type="module" src="../assets/js/blog.js"></script>
+  <script type="module" src="../assets/js/mermaid.js"></script>
 </head>
 <body class="blog-page">
   <a class="skip-link" href="#main">本文へスキップ</a>
@@ -44,41 +45,70 @@
         </div>
         <!-- AUTO-ARTICLE-META:END -->
         <div class="article-body article-body--markdown">
-<p>テスト ===</p>
+<h1>テスト</h1>
 <h2>装飾</h2>
-<p><em>斜体</em>、<strong>太字</strong>、<strong>*太字斜体</strong>* ~~打消し~~ <a href="https://o-taxi.github.io/index.html">リンク</a></p>
+<p><em>斜体</em>、<strong>太字</strong>、<em><strong>太字斜体</strong></em><br />
+<s>打消し</s><br />
+<a href="https://o-taxi.github.io/index.html">リンク</a></p>
 <h2>リスト</h2>
 <ul>
-<li>リスト</li>
+<li>リスト
+<ul>
+<li>インデントリスト</li>
 </ul>
-<p>- インデントリスト</p>
+</li>
+</ul>
 <ol>
-<li>順序付き</li>
+<li>順序付き
+<ol>
+<li>順序付きインデント</li>
+<li>順序付きインデント</li>
 </ol>
-<p>1. 順序付きインデント 2. 順序付きインデント</p>
-<ol start="2">
+</li>
 <li>テスト</li>
 </ol>
-<ul>
-<li>[ ] チェックリスト</li>
-<li>[x] チェック済み</li>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" aria-label="タスク" disabled="" type="checkbox"> チェックリスト</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" aria-label="タスク" disabled="" type="checkbox" checked=""> チェック済み</li>
 </ul>
 <h2>画像</h2>
-<p><img src="./iamges/favicon.png" alt="画像テスト" loading="lazy"></p>
+<p><img src="./iamges/favicon.png" alt="画像テスト" loading="lazy" /></p>
 <h2>コード</h2>
 <ul>
 <li>インラインコード: <code>ls -la</code></li>
 <li>コードブロック</li>
 </ul>
-<pre><code>import numpy as np
+<figure class="markdown-code"><figcaption>test.py</figcaption><pre><code class="language-python">import numpy as np
 arr = np.array([1,2,3])
-</code></pre>
+</code></pre></figure>
 <h2>引用</h2>
 <blockquote>
-<p>これは引用です あああああああ</p>
+<p>これは引用です<br />
+あああああああ</p>
 </blockquote>
 <h2>表</h2>
-<p>| 左揃え | 中央揃え | 右揃え | |:------|:------:|------:| | 左     | 中央     | 右     | | 左揃え  | 中央揃え  | 右揃え  |</p>
+<div class="markdown-table" role="region" aria-label="表" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">左揃え</th>
+<th style="text-align:center">中央揃え</th>
+<th style="text-align:right">右揃え</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">左</td>
+<td style="text-align:center">中央</td>
+<td style="text-align:right">右</td>
+</tr>
+<tr>
+<td style="text-align:left">左揃え</td>
+<td style="text-align:center">中央揃え</td>
+<td style="text-align:right">右揃え</td>
+</tr>
+</tbody>
+</table>
+</div>
 <h2>mermaid</h2>
 <pre><code class="language-mermaid">flowchart TD
     A[開始] --&gt; B{条件を確認}
@@ -87,7 +117,8 @@ arr = np.array([1,2,3])
     C --&gt; D
 </code></pre>
 <h2>HTML</h2>
-<p>&lt;div style=&quot;color: red;&quot;&gt; これは&lt;em&gt;HTML&lt;/em&gt;で書かれた&lt;strong&gt;赤文字&lt;/strong&gt;です。 &lt;/div&gt;</p>
+<div style="color: red">  これは<em>HTML</em>で書かれた<strong>赤文字</strong>です。
+</div>
         </div>
       </article>
       <aside class="blog-sidebar" aria-label="記事ナビゲーション">

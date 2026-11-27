@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["markdown-it-py[linkify]==4.3.0"]
+# ///
 """Markdown記事のHTMLを生成し、slides/ と blog/ の一覧を同期する。"""
 
 from __future__ import annotations

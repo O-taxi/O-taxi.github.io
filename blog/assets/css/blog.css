@@ -55,6 +55,20 @@
   margin-top: 0.35rem;
 }
 
+.article-body--markdown li > :is(ul, ol) {
+  margin-top: 0.35rem;
+  padding-inline-start: 1.5rem;
+}
+
+.article-body--markdown .task-list-item {
+  list-style: none;
+}
+
+.article-body--markdown .task-list-item-checkbox {
+  margin-inline: 0 0.25em;
+  accent-color: var(--color-accent);
+}
+
 .article-body--markdown blockquote {
   padding-inline-start: 1rem;
   border-inline-start: 3px solid var(--color-accent);
@@ -77,6 +91,47 @@
 
 .article-body--markdown img {
   height: auto;
+}
+
+.markdown-code,
+.markdown-mermaid,
+.markdown-table {
+  margin: 1rem 0 0;
+}
+
+.markdown-mermaid svg {
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.markdown-code figcaption {
+  color: var(--color-muted);
+  font: 0.875rem monospace;
+}
+
+.markdown-code pre {
+  margin-top: 0.35rem;
+}
+
+.markdown-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-table table {
+  border-collapse: collapse;
+}
+
+.markdown-table :is(th, td) {
+  min-width: 6rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: start;
+}
+
+.markdown-table th {
+  background: var(--color-surface);
 }
 
 .blog-page .blog-sidebar {

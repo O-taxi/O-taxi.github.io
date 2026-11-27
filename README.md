@@ -1,7 +1,7 @@
 # taXy
 
 GitHub Pagesで公開する、個人用の入口ページ・スライド・ブログです。
-公開するサイトはHTML・CSS・JavaScriptで構成し、一覧とMarkdown記事のHTMLはPython標準ライブラリで生成します。
+公開するサイトはHTML・CSS・JavaScriptで構成し、一覧とMarkdown記事のHTMLはローカルで生成します。
 
 ## 主な機能
 
@@ -23,10 +23,10 @@ GitHub Pagesで公開する、個人用の入口ページ・スライド・ブ�
 ```
 
 スライドとブログのタイトルにはディレクトリ名を使用します。日本語や空白を含む名前も使用できます。
-ブログはHTMLとMarkdownの両方で書けます。Markdown記事は `blog/記事タイトル/index.md` に置き、次のコマンドで公開用HTMLと一覧を更新します。
+ブログはHTMLとMarkdownの両方で書けます。Markdown記事は `blog/記事タイトル/index.md` に置き、[uv](https://docs.astral.sh/uv/getting-started/installation/) を使って公開用HTMLと一覧を更新します。初回実行時に本文の変換に必要な `markdown-it-py` が取得されます。
 
 ```sh
-python3 scripts/update_indexes.py
+uv run scripts/update_indexes.py
 ```
 
 Markdownの書式は [ブログ作成の指示](blog/AGENTS.md#markdownで書く場合) を参照してください。

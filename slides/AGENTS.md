@@ -7,7 +7,7 @@
 3. 各ページを `section[data-slide]` とし、連番の `id`、重複しない見出しID、`aria-labelledby` を付ける。移動後のフォーカス用に見出しの `tabindex="-1"` を残す。
 4. サイト共通のヘッダーとフッターは置かない。16:9のデッキと、`data-slide-footer` を持つスライド内フッターを維持する。一覧リンク・ページ送り・全画面ボタンは共通JSが生成する。
 5. 1ページの内容はスクロールなしで枠内に収める。要素間の余白には既存のflex/gridの `gap` を使う。
-6. `python3 scripts/update_indexes.py --section slides` を実行する。
+6. `uv run scripts/update_indexes.py --section slides` を実行する。
 
 ## 画像の挿入
 

@@ -1,0 +1,4 @@
+.venv/
+.uv-cache/
+uv.lock
+/scripts/update_indexes.py.lock

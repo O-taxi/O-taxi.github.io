@@ -24,9 +24,18 @@ series-order: 2
 - ![画像の説明](images/example.webp)
 ```
 
-3. `python3 scripts/update_indexes.py --section blog` を実行し、`index.md` と生成された `index.html`、更新された一覧と記事ナビゲーションを一緒にコミットする。本文の修正は `index.md` で行う。記事を削除するときは `index.md` を削除して同じコマンドを実行すると、生成されたHTMLと一覧の項目も削除される。
+3. `uv run scripts/update_indexes.py --section blog` を実行し、`index.md` と生成された `index.html`、更新された一覧と記事ナビゲーションを一緒にコミットする。本文の修正は `index.md` で行う。記事を削除するときは `index.md` を削除して同じコマンドを実行すると、生成されたHTMLと一覧の項目も削除される。
 
-本文では `#` 形式の見出し、段落、強調、リンク、画像、単層のリスト、引用、水平線、インラインコード、フェンス付きコードブロックが使える。目次には `##` と `###` の見出しが入る。画像は記事ディレクトリを起点とした相対パスで指定する。表、入れ子のリスト、生のHTMLを使う記事はHTML形式で書く。ページ固有のCSSが必要なら記事と同じディレクトリに `style.css` を置く。
+本文では次の記法を使える。
+
+- `#` または下線形式の見出し。目次には第2・第3レベルの見出しが入る。
+- 段落、太字、斜体、太字と斜体の組み合わせ、取り消し線、行末の半角スペース2つまたはバックスラッシュによる改行。
+- リンク、画像、入れ子の箇条書きと番号付きリスト、チェックリスト、引用、水平線。画像には記事ディレクトリを起点とした相対パスを使う。
+- パイプ区切りの表。区切り行の `:---`、`:---:`、`---:` で列の揃え方を指定できる。
+- インラインコード、フェンス付きコードブロック。コードフェンスの先頭に `python:example.py` と書くと、言語を指定してファイル名を表示できる。`mermaid` のコードフェンスがある記事では、自動的にCDNからMermaidを読み込んで図を描画する。読み込みや描画に失敗した場合は元のコードが表示される。
+- 属性なしの `<em>`、`<strong>`、`<br>` などのインラインHTML。ブロックでは、開始タグと終了タグを各行に置いた `<div>` と、`style="color: red;"` のような文字色指定を使える。
+
+ページ固有のCSSが必要なら記事と同じディレクトリに `style.css` を置く。
 
 同じディレクトリに手書きの `index.html` がある場合は生成が止まる。既存の記事をMarkdownへ移すときは、本文とメタデータを移してから手書きHTMLを取り除く。
 
@@ -41,7 +50,7 @@ series-order: 2
 <meta name="date" content="2026-09-20">
 ```
 
-4. `python3 scripts/update_indexes.py --list-metadata` で使用中のタグとシリーズを確認する。
+4. `uv run scripts/update_indexes.py --list-metadata` で使用中のタグとシリーズを確認する。
 5. タグやシリーズを使う場合だけ、該当する任意メタデータを追加する。
 
 ```html
@@ -58,7 +67,7 @@ series-order: 2
 
 6. 目次に載せる見出しは `.article-body` 内の `h2`・`h3` にする。
 7. `AUTO-ARTICLE-META`、`AUTO-SERIES`、`AUTO-RECENT` の各コメントと、その外側のレイアウトを残す。
-8. `python3 scripts/update_indexes.py --section blog` を実行する。
+8. `uv run scripts/update_indexes.py --section blog` を実行する。
 
 ## 画像の挿入
 

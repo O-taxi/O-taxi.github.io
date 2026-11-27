@@ -26,8 +26,8 @@
 
 ## エージェントが行う確認
 
-1. `python3 scripts/update_indexes.py` で一覧と記事ナビゲーションを同期する。
-2. `python3 scripts/update_indexes.py --check` が終了コード0になることを確認する。
+1. `uv run scripts/update_indexes.py` で一覧と記事ナビゲーションを同期する。
+2. `uv run scripts/update_indexes.py --check` が終了コード0になることを確認する。
 3. `git diff --check` を実行する。
 4. ブラウザを操作できる場合は、変更ページをローカルHTTPサーバー経由で開き、リンク・コンソール・狭い画面での表示を確認する。
 
