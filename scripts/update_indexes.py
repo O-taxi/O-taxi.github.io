@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""slides/ と blog/ のディレクトリから一覧ページを同期する。"""
+"""Markdown記事のHTMLを生成し、slides/ と blog/ の一覧を同期する。"""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
+from blog_markdown import GENERATED_NOTICE, render_markdown_page
 
 ROOT = Path(__file__).resolve().parents[1]
 START_MARKER = "<!-- AUTO-INDEX:START -->"
@@ -96,6 +97,7 @@ class Entry:
     tags: tuple[str, ...]
     series: str
     series_order: int | None
+    markdown_page: str | None
 
 
 def shorten(text: str, limit: int = SUMMARY_LENGTH) -> str:
@@ -107,8 +109,15 @@ def shorten(text: str, limit: int = SUMMARY_LENGTH) -> str:
 
 def read_entry(directory: Path, section: str) -> Entry:
     source = directory / "index.html"
+    markdown_page = None
+    markdown_source = directory / "index.md"
+    if section == "blog" and markdown_source.is_file():
+        if source.exists() and not is_generated_article(source):
+            raise ValueError(f"{directory} に手書きの index.html と index.md が共存しています。")
+        source = markdown_source
+        markdown_page = render_markdown_page(source)
     parser = ContentParser()
-    parser.feed(source.read_text(encoding="utf-8"))
+    parser.feed(markdown_page if markdown_page is not None else source.read_text(encoding="utf-8"))
 
     published = None
     if parser.date_value:
@@ -144,6 +153,7 @@ def read_entry(directory: Path, section: str) -> Entry:
         tags=tuple(parser.tags) if section == "blog" else (),
         series=parser.series if section == "blog" else "",
         series_order=series_order if section == "blog" and parser.series else None,
+        markdown_page=markdown_page,
     )
 
 
@@ -309,7 +319,9 @@ def render_recent(entry: Entry, entries: list[Entry], limit: int = 5) -> list[st
 
 
 def render_blog_page(entry: Entry, entries: list[Entry]) -> str:
-    source = (entry.directory / "index.html").read_text(encoding="utf-8")
+    source = entry.markdown_page
+    if source is None:
+        source = (entry.directory / "index.html").read_text(encoding="utf-8")
     source = replace_named_block(
         source, ARTICLE_META_START, ARTICLE_META_END, render_article_meta(entry)
     )
@@ -317,24 +329,35 @@ def render_blog_page(entry: Entry, entries: list[Entry]) -> str:
     return replace_named_block(source, RECENT_START, RECENT_END, render_recent(entry, entries))
 
 
-def collect_entries(section: str) -> list[Entry]:
-    section_dir = ROOT / section
-    directories = [
-        path
-        for path in section_dir.iterdir()
-        if path.is_dir()
-        and not path.name.startswith(".")
-        and path.name != "assets"
-        and (path / "index.html").is_file()
-    ]
-    entries = [read_entry(path, section) for path in directories]
+def is_generated_article(path: Path) -> bool:
+    with path.open(encoding="utf-8") as stream:
+        return (
+            stream.readline().strip() == "<!doctype html>"
+            and stream.readline().strip() == GENERATED_NOTICE
+        )
+
+
+def collect_entries(section: str) -> tuple[list[Entry], list[Path]]:
+    entries = []
+    stale_articles = []
+    for directory in (ROOT / section).iterdir():
+        if not directory.is_dir() or directory.name.startswith(".") or directory.name == "assets":
+            continue
+        page = directory / "index.html"
+        if section == "blog" and (directory / "index.md").is_file():
+            entries.append(read_entry(directory, section))
+        elif page.is_file():
+            if section == "blog" and is_generated_article(page):
+                stale_articles.append(page)
+            else:
+                entries.append(read_entry(directory, section))
     entries.sort(key=lambda entry: entry.title.casefold())
     entries.sort(key=lambda entry: entry.published or date.min, reverse=True)
-    return entries
+    return entries, stale_articles
 
 
 def sync_file(path: Path, generated: str, check: bool) -> bool:
-    current = path.read_text(encoding="utf-8")
+    current = path.read_text(encoding="utf-8") if path.exists() else None
     if generated == current:
         print(f"変更なし: {path.relative_to(ROOT)}")
         return False
@@ -347,18 +370,24 @@ def sync_file(path: Path, generated: str, check: bool) -> bool:
 
 
 def update_section(section: str, check: bool) -> bool:
-    entries = collect_entries(section)
+    entries, stale_articles = collect_entries(section)
     index_file = ROOT / section / "index.html"
     outputs = [(index_file, replace_generated_block(index_file, entries))]
     if section == "blog":
         for entry in entries:
             outputs.append((entry.directory / "index.html", render_blog_page(entry, entries)))
     results = [sync_file(path, generated, check) for path, generated in outputs]
-    return any(results)
+    for path in stale_articles:
+        if check:
+            print(f"要削除: {path.relative_to(ROOT)}")
+        else:
+            path.unlink()
+            print(f"削除: {path.relative_to(ROOT)}")
+    return any(results) or bool(stale_articles)
 
 
 def list_blog_metadata() -> None:
-    entries = collect_entries("blog")
+    entries, _ = collect_entries("blog")
     tags = Counter(tag for entry in entries for tag in entry.tags)
     series = Counter(entry.series for entry in entries if entry.series)
 
@@ -388,7 +417,7 @@ def main() -> int:
     argument_parser.add_argument(
         "--check",
         action="store_true",
-        help="ファイルを書き換えず、一覧が古ければ終了コード1を返す",
+        help="ファイルを書き換えず、生成結果が古ければ終了コード1を返す",
     )
     argument_parser.add_argument(
         "--list-metadata",
@@ -406,4 +435,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except ValueError as error:
+        print(f"エラー: {error}", file=sys.stderr)
+        raise SystemExit(1)

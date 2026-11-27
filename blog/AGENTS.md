@@ -1,6 +1,36 @@
 # ブログ作成の指示
 
-## 作成手順
+## Markdownで書く場合
+
+1. `blog/記事タイトル/index.md` をUTF-8で作る。記事のタイトルとページ上の `h1` にはディレクトリ名を使う。
+2. 先頭に `---` で囲んだメタデータを書く。`description` と `date` は必須で、`keywords`、`series`、`series-order` は任意。メタデータは1行に1項目ずつ `名前: 値` で書く。
+
+```markdown
+---
+description: 記事の概要
+date: 2026-09-20
+keywords: GitHub Pages, Webサイト制作
+series: GitHub Pages入門
+series-order: 2
+---
+
+## はじめに
+
+ここに本文を書きます。
+
+### 参考資料
+
+- [ブログ一覧](../index.html)
+- ![画像の説明](images/example.webp)
+```
+
+3. `python3 scripts/update_indexes.py --section blog` を実行し、`index.md` と生成された `index.html`、更新された一覧と記事ナビゲーションを一緒にコミットする。本文の修正は `index.md` で行う。記事を削除するときは `index.md` を削除して同じコマンドを実行すると、生成されたHTMLと一覧の項目も削除される。
+
+本文では `#` 形式の見出し、段落、強調、リンク、画像、単層のリスト、引用、水平線、インラインコード、フェンス付きコードブロックが使える。目次には `##` と `###` の見出しが入る。画像は記事ディレクトリを起点とした相対パスで指定する。表、入れ子のリスト、生のHTMLを使う記事はHTML形式で書く。ページ固有のCSSが必要なら記事と同じディレクトリに `style.css` を置く。
+
+同じディレクトリに手書きの `index.html` がある場合は生成が止まる。既存の記事をMarkdownへ移すときは、本文とメタデータを移してから手書きHTMLを取り除く。
+
+## HTMLで書く場合
 
 1. `blog/GitHub Pagesでサイトを作る/` を、表示したいタイトルと同じ名前の新しいディレクトリへコピーする。
 2. `index.html` の `title`、`h1`、導入文、`.article-body` を更新する。
