@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="物性物理の実験からLLM案件まで。ヤモリの見守りや3D制作、実家の農業にも技術を使ってみたい僕の10分LT。">
+  <meta name="date" content="2026-11-28">
+  <title>技術オタクぶりたい | taXy</title>
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/slides.css">
+  <link rel="stylesheet" href="talk.css">
+  <script type="module" src="../../assets/js/common.js"></script>
+  <script type="module" src="../assets/js/slides.js"></script>
+</head>
+<body class="slides-page slide-deck-page tech-talk">
+  <a class="skip-link" href="#main">スライドへ移動</a>
+  <main id="main" class="deck-stage">
+    <div class="slide-deck" data-slide-deck aria-label="技術オタクぶりたい">
+      <div class="slide-viewport">
+        <section class="slide-canvas slide-canvas--title talk-title" data-slide id="slide-1" aria-labelledby="heading-1">
+          <h1 id="heading-1" tabindex="-1">技術オタクぶりたい</h1>
+          <p class="slide-lead">ほとんど自己紹介みたいな感じ</p>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-2" aria-labelledby="heading-2">
+          <h2 id="heading-2" tabindex="-1">実験室から、機械学習へ</h2>
+          <div class="slide-columns slide-columns--even talk-research">
+            <div>
+              <h3>理学部物理学科</h3>
+              <p>ゼオライトを使ったナノ構造の物性実験。<br>情報系とはほぼ無縁。</p>
+              <figure class="content-image content-image--landscape content-image--medium">
+                <img src="images/zeolite.png" width="615" height="465" alt="グメリナイトケージを含むゼオライトの構造図">
+              </figure>
+            </div>
+            <div>
+              <h3>大学院 物質系専攻</h3>
+              <p>マテリアルズインフォマティクスで<br>高性能な熱電変換材料を探す。</p>
+              <figure class="content-image content-image--landscape content-image--medium">
+                <img src="images/thermoelectric-module.png" width="720" height="629" alt="熱電素子の温度差で電流が流れ、電球が光る仕組みの図">
+              </figure>
+            </div>
+          </div>
+          <p class="talk-research-pivot">材料探索で回帰・自然言語処理に触れ、AIに興味を持つ。</p>
+        </section>
+
+        <section class="slide-canvas talk-statement" data-slide id="slide-3" aria-labelledby="heading-3">
+          <h2 id="heading-3" tabindex="-1">「研究職は性格的に向いてない」</h2>
+          <p class="talk-summary">身近な課題を解く仕事の方が性に合うので、<br>博士課程を単位取得退学し、企業へ。<br>周りはメーカー研究職ばかりだったが未経験キラキラエンジニアに。</p>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-4" aria-labelledby="heading-4">
+          <h2 id="heading-4" tabindex="-1">企業のAI研究支援でやったこと</h2>
+          <div class="talk-projects">
+            <article class="slide-card">
+              <h3>ロボットアーム制御</h3>
+              <p>強化学習 · OpenAI Gym · Sim2Real</p>
+            </article>
+            <article class="slide-card">
+              <h3>リアルタイム画像分類</h3>
+              <p>NVIDIA Jetson · TensorRT · ResNet</p>
+            </article>
+            <article class="slide-card">
+              <h3>自動運転</h3>
+              <p>シミュレーション環境での画像認識→車両制御</p>
+            </article>
+            <article class="slide-card">
+              <h3>太陽光発電量の予測</h3>
+              <p>気象データ · LightGBM</p>
+            </article>
+          </div>
+          <p class="talk-quote">「どれも面白いけど専門性が身に付かない。このままで大丈夫？」</p>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-5" aria-labelledby="heading-5">
+          <h2 id="heading-5" tabindex="-1">2022年末、ChatGPTが来た</h2>
+          <div class="talk-app">
+            <div class="talk-stack">
+              <p class="talk-quote">「これやばい。<br>人力でコードを書く時代終わりそう」</p>
+              <p>
+                前職は会社としてLLMを使わず、関連案件も受けない方針に。<br>
+                常駐先では調べ物をググるのは減って、こっそりChatGPTに聞くのが増えた。<br>
+                ChatGPTで作ったメモアプリを半分当てつけで社内発表。そのあと退職。
+              </p>
+            </div>
+            <figure class="content-image content-image--landscape content-image--large">
+              <img src="images/chatgpt-memo-app.png" width="1879" height="920" alt="ファイル一覧、Markdownエディター、プレビューを横に並べたメモアプリの画面">
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-6" aria-labelledby="heading-6">
+          <h2 id="heading-6" tabindex="-1">転職して2年半、ひたすらLLM</h2>
+          <ul class="slide-tags" aria-label="2年半で変わったこと">
+            <li>モデルの性能と得意分野</li>
+            <li>サービスの組み方</li>
+            <li>外部データ・ツールとの連携</li>
+          </ul>
+          <div class="talk-stack">
+            <p class="talk-summary">
+              LLMの進化を追うのは面白いけど、しんどい。できれば真剣に働きたくない。<br>
+              エンジニアに頼まずにできることも増えてきた。部下に頼まなくても自分でできる範囲が増えて逆に大変。
+            </p>
+            <p class="talk-quote">「そもそもこの会社、定年まで受注できるんか？」</p>
+          </div>
+        </section>
+
+        <section class="slide-canvas talk-statement" data-slide id="slide-7" aria-labelledby="heading-7">
+          <h2 id="heading-7" tabindex="-1">今の仕事以外で技術が使いたいよー</h2>
+          <p class="talk-summary">趣味 × エンジニアリング<br>実家の農業 × DX</p>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-8" aria-labelledby="heading-8">
+          <h2 id="heading-8" tabindex="-1">趣味で作ったもの</h2>
+          <div class="talk-photo talk-photo--portrait">
+            <div class="talk-stack">
+              <article class="slide-card">
+                <h3>ヤモリ監視システム</h3>
+                <p>ラズパイと赤外線カメラで、暗くてもスマホからヤモリの様子が見られる。（明るい間はほとんど物陰で寝てる）</p>
+              </article>
+              <article class="slide-card">
+                <h3><a href="../../index.html">このGitHub Pages</a></h3>
+                <p>作ったけど全然使ってない。いつかCloudflareとかでバックエンドを付けてみたい。</p>
+              </article>
+              <article class="slide-card">
+                <h3>声の学習</h3>
+                <p>Style-Bert-VITS2で音声モデルを学習させてみた。</p>
+              </article>
+            </div>
+            <figure class="content-image content-image--portrait content-image--large">
+              <img src="images/gecko-monitor.png" width="720" height="960" alt="赤外線カメラで撮影した、止まり木にいるヤモリ">
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-9" aria-labelledby="heading-9">
+          <h2 id="heading-9" tabindex="-1">次に作ってみたいもの</h2>
+          <div class="talk-photo talk-photo--portrait">
+            <div class="talk-stack">
+              <article class="slide-card">
+                <h3>Blender MCP</h3>
+                <p>3Dモデルを編集したり、動画を作ったりしてみたい。</p>
+              </article>
+              <article class="slide-card">
+                <h3>VRChat</h3>
+                <p>自分のワールドを作って、NPCも置いてみたい。</p>
+              </article>
+            </div>
+            <figure class="content-image content-image--portrait content-image--large">
+              <img src="images/vroid.png" width="296" height="516" alt="3Dモデルのイメージ。ベージュのパーカーを着た黒髪のキャラクター">
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide-canvas" data-slide id="slide-10" aria-labelledby="heading-10">
+          <h2 id="heading-10" tabindex="-1">終活プラン: 実家の農業 × DX</h2>
+          <div class="talk-photo">
+            <div class="talk-stack">
+              <p class="talk-quote">できれば、実家の<br>農家を継ぎたい。</p>
+              <p>でも、しんどいのは嫌。</p>
+              <p>農作業がちょっとでも楽になる仕組みを、楽しみながら作れたらいいなあ。</p>
+            </div>
+            <figure class="content-image content-image--landscape content-image--large">
+              <img src="images/family-rice-fields.webp" width="1600" height="900" alt="実家から見た、山のふもとに広がる田んぼ">
+              <figcaption>実家から見える田んぼ</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <footer class="slide-footer" data-slide-footer data-index-href="../index.html"></footer>
+    </div>
+  </main>
+</body>
+</html>
